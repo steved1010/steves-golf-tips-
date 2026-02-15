@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Golf Tips Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .main-button {
+            display: block;
+            width: 100%;
+            padding: 25px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .main-button:active {
+            transform: scale(0.98);
+        }
+
+        .main-button:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9em;
+            cursor: pointer;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+
+        .list-item {
+            padding: 18px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .list-item:active {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .tip-content h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .tip-section {
+            margin-bottom: 20px;
+        }
+
+        .tip-section h3 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+        }
+
+        .tip-section h3::before {
+            content: "●";
+            color: #667eea;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .tip-section ul {
+            list-style: none;
+            padding-left: 25px;
+        }
+
+        .tip-section li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .tip-section li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #f5576c;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .highlight strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛳ Golf Tips Pro</h1>
+            <p>Your on-course companion</p>
+        </div>
+
+        <!-- HOME SCREEN -->
+        <div id="home" class="screen active">
+            <div class="card">
+                <button class="main-button" onclick="showScreen('positions')">
+                    📍 Positional Tips
+                </button>
+                <button class="main-button" onclick="showScreen('problems')">
+                    🔧 Problem Solver
+                </button>
+            </div>
+        </div>
+
+        <!-- POSITIONS LIST -->
+        <div id="positions" class="screen">
+            <button class="back-button" onclick="showScreen('home')">← Back</button>
+            <div class="card">
+                <h2 style="margin-bottom: 20px; color: #667eea;">Positional Tips</h2>
+                <div class="list-item" onclick="showTip('fairway-bunker')">Fairway Bunker</div>
+                <div class="list-item" onclick="showTip('greenside-bunker')">Greenside Bunker</div>
+                <div class="list-item" onclick="showTip('thick-rough')">Thick Rough</div>
+                <div class="list-item" onclick="showTip('ball-above-feet')">Ball Above Feet</div>
+                <div class="list-item" onclick="showTip('ball-below-feet')">Ball Below Feet</div>
+                <div class="list-item" onclick="showTip('uphill-lie')">Uphill Lie</div>
+                <div class="list-item" onclick="showTip('downhill-lie')">Downhill Lie</div>
+                <div class="list-item" onclick="showTip('tight-lie')">Tight Lie</div>
+                <div class="list-item" onclick="showTip('divot')">Ball in Divot</div>
+                <div class="list-item" onclick="showTip('cart-path')">Near Cart Path</div>
+                <div class="list-item" onclick="showTip('trees')">Under/Around Trees</div>
+                <div class="list-item" onclick="showTip('wind')">Windy Conditions</div>
+            </div>
+        </div>
+
+        <!-- PROBLEMS LIST -->
+        <div id="problems" class="screen">
+            <button class="back-button" onclick="showScreen('home')">← Back</button>
+            <div class="card">
+                <h2 style="margin-bottom: 20px; color: #f5576c;">Problem Solver</h2>
+                <div class="list-item" onclick="showTip('slice')">Slice</div>
+                <div class="list-item" onclick="showTip('hook')">Hook</div>
+                <div class="list-item" onclick="showTip('topped-ball')">Topped/Thin Shots</div>
+                <div class="list-item" onclick="showTip('fat-shots')">Fat/Chunked Shots</div>
+                <div class="list-item" onclick="showTip('popped-up')">Popped Up Shots</div>
+                <div class="list-item" onclick="showTip('no-distance')">Lack of Distance</div>
+                <div class="list-item" onclick="showTip('inconsistent-contact')">Inconsistent Contact</div>
+                <div class="list-item" onclick="showTip('shanks')">Shanks</div>
+                <div class="list-item" onclick="showTip('pull-shots')">Pull Shots (Left)</div>
+                <div class="list-item" onclick="showTip('push-shots')">Push Shots (Right)</div>
+                <div class="list-item" onclick="showTip('poor-putting')">Poor Putting</div>
+                <div class="list-item" onclick="showTip('chipping-yips')">Chipping Issues</div>
+            </div>
+        </div>
+
+        <!-- TIP DETAIL SCREEN -->
+        <div id="tip-detail" class="screen">
+            <button class="back-button" onclick="goBack()">← Back</button>
+            <div class="card">
+                <div id="tip-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let previousScreen = 'home';
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            if (screenId !== 'tip-detail') {
+                previousScreen = screenId;
+            }
+        }
+
+        function goBack() {
+            showScreen(previousScreen);
+        }
+
+        function showTip(tipId) {
+            const tips = {
+                'fairway-bunker': {
+                    title: 'Fairway Bunker',
+                    sections: [
+                        {
+                            heading: 'Club Selection',
+                            items: [
+                                'Take one or two clubs MORE than normal (bunker lip reduces effective loft)',
+                                'Ensure you have enough loft to clear the lip',
+                                'When in doubt, take more loft - getting out is priority #1'
+                            ]
+                        },
+                        {
+                            heading: 'Setup',
+                            items: [
+                                'Dig feet in slightly for stability, but not too deep',
+                                'Choke down on the club about an inch',
+                                'Ball position: center or slightly back of center',
+                                'Weight slightly favoring front foot (55/45)'
+                            ]
+                        },
+                        {
+                            heading: 'Swing Thoughts',
+                            items: [
+                                'Make a smooth, controlled swing - no lunging',
+                                'Focus on picking the ball clean (don\'t hit sand first)',
+                                'Finish your swing completely',
+                                'Think "sweep" not "dig"'
+                            ]
+                        }
+                    ],
+                    highlight: 'Golden Rule: Getting out and advancing the ball is success. Don\'t be a hero!'
+                },
+                'greenside-bunker': {
+                    title: 'Greenside Bunker',
+                    sections: [
+                        {
+                            heading: 'Setup Fundamentals',
+                            items: [
+                                'Open your stance (aim left for right-handed)',
+                                'Open the clubface BEFORE gripping',
+                                'Dig feet into sand for stability',
+                                'Ball position: forward in stance (off front heel)',
+                                'Hands even with or slightly behind ball'
+                            ]
+                        },
+                        {
+                            heading: 'The Shot',
+                            items: [
+                                'Focus on a spot 2 inches BEHIND the ball',
+                                'Make a full shoulder turn',
+                                'Accelerate through - never decelerate',
+                                'Follow through high and complete',
+                                'Let the club do the work'
+                            ]
+                        },
+                        {
+                            heading: 'Distance Control',
+                            items: [
+                                'Longer shot: Longer swing, same technique',
+                                'Shorter shot: Shorter swing, still accelerate',
+                                'Don\'t adjust by hitting less sand - adjust swing length'
+                            ]
+                        }
+                    ],
+                    highlight: 'Remember: Splash the sand, not the ball. You should never make direct contact with the ball!'
+                },
+                'thick-rough': {
+                    title: 'Thick Rough',
+                    sections: [
+                        {
+                            heading: 'Assessment First',
+                            items: [
+                                'How much of the ball can you see? More visible = more options',
+                                'Is grass behind the ball? (This is the killer)',
+                                'What\'s realistic? Don\'t attempt miracles'
+                            ]
+                        },
+                        {
+                            heading: 'Club Selection',
+                            items: [
+                                'When in doubt, take MORE loft (7-iron instead of 5-iron)',
+                                'Hybrids often work better than long irons',
+                                'Wedge out sideways is sometimes the smart play'
+                            ]
+                        },
+                        {
+                            heading: 'Technique',
+                            items: [
+                                'Steeper angle of attack - think "chop down"',
+                                'Ball position: middle to slightly back',
+                                'Firm grip pressure (grass will twist club)',
+                                'Three-quarter swing for better control',
+                                'Expect 10-20% less distance'
+                            ]
+                        }
+                    ],
+                    highlight: 'Mental Game: Accept that you\'re in trouble. Getting back to the fairway is a good result.'
+                },
+                'ball-above-feet': {
+                    title: 'Ball Above Feet',
+                    sections: [
+                        {
+                            heading: 'What Will Happen',
+                            items: [
+                                'Ball will naturally draw/hook (curve left for righties)',
+                                'The steeper the slope, the more it will curve',
+                                'Club will play longer (closer to you = more upright = more loft effect)'
+                            ]
+                        },
+                        {
+                            heading: 'Adjustments',
+                            items: [
+                                'Aim RIGHT of target to account for draw',
+                                'Choke down on the club (ball is closer to you)',
+                                'Take one club LESS than normal',
+                                'Stand taller, more upright posture'
+                            ]
+                        },
+                        {
+                            heading: 'Swing Keys',
+                            items: [
+                                'Make a smooth, controlled swing',
+                                'Focus on balance - don\'t fall down the slope',
+                                'Allow for the natural draw - don\'t fight it',
+                                'Finish balanced'
+                            ]
+                        }
+                    ],
+                    highlight: 'Key Reminder: Aim right and accept the draw. Trying to hit it straight will make it curve even more!'
+                },
+                'ball-below-feet': {
+                    title: 'Ball Below Feet',
+                    sections: [
+                        {
+                            heading: 'What Will Happen',
+                            items: [
+                                'Ball will naturally fade/slice (curve right for righties)',
+                                'Very easy to top or hit thin from this lie',
+                                'Club will play shorter (further from you = flatter = less loft effect)'
+                            ]
+                        },
+                        {
+                            heading: 'Setup Changes',
+                            items: [
+                                'Aim LEFT of target to account for fade',
+                                'Grip at full length (or even extend)',
+                                'Take one club MORE than normal',
+                                'Flex knees more, lower your center of gravity',
+                                'Widen your stance for better balance'
+                            ]
+                        },
+                        {
+                            heading: 'Critical Points',
+                            items: [
+                                'STAY DOWN through impact - #1 mistake is standing up',
+                                'Smooth tempo - rushing causes topped shots',
+                                'Balance is everything here',
+                                'Accept the fade - don\'t try to hook it'
+                            ]
+                        }
+                    ],
+                    highlight: 'Most Important: Stay in your posture through the entire swing. Standing up = topped shot!'
+                },
+                'uphill-lie': {
+                    title: 'Uphill Lie',
+                    sections: [
+                        {
+                            heading: 'Ball Flight',
+                            items: [
+                                'Ball will fly HIGHER than normal',
+                                'Ball will travel SHORTER distance',
+                                'Natural tendency to pull left (for righties)',
+                                'Can also produce a draw'
+                            ]
+                        },
+                        {
+                            heading: 'Setup',
+                            items: [
+                                'Aim slightly RIGHT of target',
+                                'Take 1-2 clubs MORE than normal distance',
+                                'Set shoulders parallel to slope',
+                                'More weight on downhill (back) foot',
+                                'Ball position: slightly forward'
+                            ]
+                        },
+                        {
+                            heading: 'Swing',
+                            items: [
+                                'Swing along the slope (up the hill)',
+                                'Make a full, complete follow-through',
+                                'Don\'t try to help it up - let slope do that',
+                                'Maintain balance throughout'
+                            ]
+                        }
+                    ],
+                    highlight: 'Remember: Take MORE club! The slope adds loft, which means less distance.'
+                },
+                'downhill-lie': {
+                    title: 'Downhill Lie',
+                    sections: [
+                        {
+                            heading: 'The Challenge',
+                            items: [
+                                'One of the hardest shots in golf',
+                                'Ball will fly LOWER than normal',
+                                'Ball will travel FURTHER',
+                                'Natural tendency to push right or slice'
+                            ]
+                        },
+                        {
+                            heading: 'Setup Essentials',
+                            items: [
+                                'Aim slightly LEFT of target',
+                                'Take 1-2 clubs LESS than normal',
+                                'Set shoulders parallel to slope',
+                                'Weight favors downhill (front) foot',
+                                'Ball position: back of center'
+                            ]
+                        },
+                        {
+                            heading: 'Execution',
+                            items: [
+                                'Accept that this will be a low shot',
+                                'Swing down the slope - don\'t try to lift it',
+                                'Abbreviated follow-through is natural',
+                                'Focus on solid contact over distance',
+                                'Stay balanced - easy to fall forward'
+                            ]
+                        }
+                    ],
+                    highlight: 'Pro Tip: If you can, take an unplayable and find a better spot. This is a tough shot even for pros!'
+                },
+                'tight-lie': {
+                    title: 'Tight Lie',
+                    sections: [
+                        {
+                            heading: 'Understanding the Lie',
+                            items: [
+                                'Little to no grass under the ball',
+                                'Common on hardpan, cart paths edges, worn fairways',
+                                'Very easy to hit thin or blade the ball',
+                                'Requires precise contact'
+                            ]
+                        },
+                        {
+                            heading: 'Club Selection',
+                            items: [
+                                'Hybrids work better than long irons',
+                                'Fairway woods with shallow face can work',
+                                'Avoid high-lofted wedges (too much bounce)',
+                                'When in doubt, punch out with a mid-iron'
+                            ]
+                        },
+                        {
+                            heading: 'Technique',
+                            items: [
+                                'Ball position: center or slightly back',
+                                'Hands slightly ahead at address',
+                                'Sweep, don\'t dig - shallow angle of attack',
+                                'Think "contact" not "power"',
+                                'Three-quarter swing for better control',
+                                'Quiet lower body'
+                            ]
+                        }
+                    ],
+                    highlight: 'Key: Club must contact ball first, not ground. Focus on the back of the ball.'
+                },
+                'divot': {
+                    title: 'Ball in Divot',
+                    sections: [
+                        {
+                            heading: 'The Situation',
+                            items: [
+                                'One of the unluckiest breaks in golf',
+                                'Ball is sitting down in depression',
+                                'Requires downward strike to make solid contact'
+                            ]
+                        },
+                        {
+                            heading: 'Setup Changes',
+                            items: [
+                                'Ball position: back of center (toward back foot)',
+                                'Hands pressed forward',
+                                'Narrow your stance slightly',
+                                'Weight 60-70% on front foot',
+                                'Take one MORE club than normal'
+                            ]
+                        },
+                        {
+                            heading: 'The Swing',
+                            items: [
+                                'Steeper angle of attack - "trap" the ball',
+                                'Hit DOWN on the ball aggressively',
+                                'Take a divot AFTER the ball',
+                                'Expect lower ball flight',
+                                'Commit to the swing - no scooping'
+                            ]
+                        }
+                    ],
+                    highlight: 'Mental Approach: You got unlucky, but you can still make a good swing. Hit it crisp and low!'
+                },
+                'cart-path': {
+                    title: 'Near Cart Path',
+                    sections: [
+                        {
+                            heading: 'Know Your Options',
+                            items: [
+                                'You get relief from immovable obstructions (paths, sprinklers)',
+                                'Take a free drop within one club length, no closer to hole',
+                                'Must drop in same condition (fairway to fairway, rough to rough)',
+                                'If you must play it, read on...'
+                            ]
+                        },
+                        {
+                            heading: 'Playing Off Path (If Necessary)',
+                            items: [
+                                'Use an old club you don\'t mind damaging',
+                                'Make sure of firm footing - don\'t slip',
+                                'Choke down for control',
+                                'Three-quarter swing',
+                                'Expect less distance and unpredictable spin'
+                            ]
+                        },
+                        {
+                            heading: 'When Stance is on Path',
+                            items: [
+                                'You get relief even if ball isn\'t on path',
+                                'Find nearest point of relief where stance is clear',
+                                'One club length from that point, drop'
+                            ]
+                        }
+                    ],
+                    highlight: 'Almost always take relief! There\'s no penalty and it saves your clubs from damage.'
+                },
+                'trees': {
+                    title: 'Under/Around Trees',
+                    sections: [
+                        {
+                            heading: 'Assess Your Options',
+                            items: [
+                                'Is there a clear path to the green? Or just to the fairway?',
+                                'Can you go under, over, or around?',
+                                'What\'s the penalty for missing? (More trees? Water?)',
+                                'Is laying up the smart play?'
+                            ]
+                        },
+                        {
+                            heading: 'Punch Shot (Under Branches)',
+                            items: [
+                                'Take less club (ball will run)',
+                                'Ball way back in stance',
+                                'Hands well ahead',
+                                'Three-quarter backswing',
+                                'Abbreviated follow-through',
+                                'Keep the ball below the branches'
+                            ]
+                        },
+                        {
+                            heading: 'Curve Shots (Around Trees)',
+                            items: [
+                                'Draw: Close clubface, swing along target line, finish high',
+                                'Fade: Open clubface, swing across target line',
+                                'Only attempt if you\'ve practiced these shots',
+                                'When in doubt, punch out to safety'
+                            ]
+                        }
+                    ],
+                    highlight: 'Pros Rule: If you wouldn\'t bet $100 on making the shot, punch out to safety instead!'
+                },
+                'wind': {
+                    title: 'Windy Conditions',
+                    sections: [
+                        {
+                            heading: 'Into the Wind',
+                            items: [
+                                'Take 1-3 more clubs (depending on wind strength)',
+                                'Ball back in stance',
+                                'Choke down slightly',
+                                'Three-quarter swing (reduces spin)',
+                                'Keep ball flight lower - "punch" it',
+                                'Swing smooth - fighting it makes it worse'
+                            ]
+                        },
+                        {
+                            heading: 'Downwind',
+                            items: [
+                                'Take 1-2 fewer clubs',
+                                'Ball slightly forward',
+                                'Make full swing',
+                                'Higher ball flight is okay',
+                                'Ball will release more - plan for extra roll',
+                                'Wind exaggerates curves (slice/hook)'
+                            ]
+                        },
+                        {
+                            heading: 'Crosswind',
+                            items: [
+                                'Aim into the wind, let it blow ball back',
+                                'Or, aim at target and accept the drift',
+                                'Stronger wind = more compensation needed',
+                                'Lower shots are less affected',
+                                'Watch ball flight on previous holes for clues'
+                            ]
+                        }
+                    ],
+                    highlight: 'Wind Strategy: When in doubt, take MORE club and swing easier. This reduces spin and keeps ball under control.'
+                },
+                'slice': {
+                    title: 'Fixing Your Slice',
+                    sections: [
+                        {
+                            heading: 'What Causes a Slice',
+                            items: [
+                                'Clubface open relative to swing path at impact',
+                                'Out-to-in swing path (over the top)',
+                                'Weak grip',
+                                'Ball too far forward in stance',
+                                'Coming over the top in downswing'
+                            ]
+                        },
+                        {
+                            heading: 'Grip Fix',
+                            items: [
+                                'Strengthen your grip - see 2-3 knuckles on left hand',
+                                'Right hand more under the club',
+                                'Both Vs should point at right shoulder',
+                                'This helps square the face at impact'
+                            ]
+                        },
+                        {
+                            heading: 'Swing Path Fix',
+                            items: [
+                                'Feel like you\'re swinging to right field (for righties)',
+                                'Start downswing with lower body, not shoulders',
+                                'Drop hands inside on downswing',
+                                'Imagine door frame: swing inside-to-inside',
+                                'Release the club - let hands turn over through impact'
+                            ]
+                        },
+                        {
+                            heading: 'Quick Fixes On Course',
+                            items: [
+                                'Aim your body LEFT and swing along body line',
+                                'Tee ball lower (reduces spin)',
+                                'Close stance slightly',
+                                'Focus on swinging "from the inside"'
+                            ]
+                        }
+                    ],
+                    highlight: 'Practice Drill: Place headcover outside ball, 6 inches back. Make swings without hitting it - forces inside path!'
+                },
+                'hook': {
+                    title: 'Fixing Your Hook',
+                    sections: [
+                        {
+                            heading: 'What Causes a Hook',
+                            items: [
+                                'Clubface closed relative to swing path',
+                                'Too much in-to-out swing path',
+                                'Grip too strong',
+                                'Hands too active through impact',
+                                'Ball too far back in stance'
+                            ]
+                        },
+                        {
+                            heading: 'Grip Adjustment',
+                            items: [
+                                'Weaken your grip - see only 1-2 knuckles on left hand',
+                                'Right hand more on top of club',
+                                'Vs should point more at chin',
+                                'Lighter grip pressure prevents over-rotation'
+                            ]
+                        },
+                        {
+                            heading: 'Swing Changes',
+                            items: [
+                                'Feel like you\'re holding the clubface open through impact',
+                                'Less hand/wrist rotation in release',
+                                'Swing more out-to-in (fade path)',
+                                'Keep left wrist firm through impact (righties)',
+                                'Rotate body more, release hands less'
+                            ]
+                        },
+                        {
+                            heading: 'On-Course Fixes',
+                            items: [
+                                'Aim your body RIGHT and swing along body line',
+                                'Ball position more forward',
+                                'Open your stance slightly',
+                                'Feel like you\'re pushing the ball to target'
+                            ]
+                        }
+                    ],
+                    highlight: 'Remember: A hook means you\'re doing something right - you\'re releasing the club! Just dial it back slightly.'
+                },
+                'topped-ball': {
+                    title: 'Fixing Topped/Thin Shots',
+                    sections: [
+                        {
+                            heading: 'Why You\'re Topping It',
+                            items: [
+                                'Standing up during swing (most common)',
+                                'Trying to "help" the ball up',
+                                'Looking up too early',
+                                'Ball too far forward',
+                                'Poor posture at address'
+                            ]
+                        },
+                        {
+                            heading: 'The Fixes',
+                            items: [
+                                'Maintain spine angle - don\'t stand up',
+                                'Keep eyes on back of ball until AFTER impact',
+                                'Let the loft of the club do the work',
+                                'Feel like you\'re hitting DOWN, not lifting',
+                                'Finish your swing - don\'t quit on it'
+                            ]
+                        },
+                        {
+                            heading: 'Setup Keys',
+                            items: [
+                                'Ball position: center of stance',
+                                'Flex knees and stick your butt out',
+                                'Arms hang naturally from shoulders',
+                                'Slight forward press with hands',
+                                'Weight 60% on front foot'
+                            ]
+                        },
+                        {
+                            heading: 'Practice Drill',
+                            items: [
+                                'Put tee in ground 2 inches in front of ball',
+                                'Goal: Hit ball first, then brush the tee',
+                                'This trains downward strike',
+                                'Do this with every practice session'
+                            ]
+                        }
+                    ],
+                    highlight: 'Golden Rule: Hit DOWN to make the ball go UP. Trust the loft of your clubs!'
+                },
+                'fat-shots': {
+                    title: 'Fixing Fat/Chunked Shots',
+                    sections: [
+                        {
+                            heading: 'What\'s Happening',
+                            items: [
+                                'Club hitting ground before ball',
+                                'Taking too much divot, or divot too early',
+                                'Results in heavy, short shots',
+                                'Common with wedges and irons'
+                            ]
+                        },
+                        {
+                            heading: 'Main Causes',
+                            items: [
+                                'Weight staying on back foot',
+                                'Hanging back, trying to scoop ball',
+                                'Ball too far forward in stance',
+                                'Early release (casting)',
+                                'Swaying instead of rotating'
+                            ]
+                        },
+                        {
+                            heading: 'The Solutions',
+                            items: [
+                                'Move ball back to center of stance',
+                                'Weight 60% on front foot at address',
+                                'Shift weight to front foot in downswing',
+                                'Hands ahead of ball at impact',
+                                'Hit BALL first, then turf',
+                                'Rotate through - don\'t hang back'
+                            ]
+                        },
+                        {
+                            heading: 'Checkpoints',
+                            items: [
+                                'At impact: 80-90% weight on front foot',
+                                'Divot should be after the ball, not before',
+                                'Belt buckle facing target at finish',
+                                'Hands above front shoulder at finish'
+                            ]
+                        }
+                    ],
+                    highlight: 'Image to Remember: Your chest should be over or past the ball at impact, not behind it!'
+                },
+                'popped-up': {
+                    title: 'Fixing Popped Up Shots',
+                    sections: [
+                        {
+                            heading: 'What\'s a Pop-Up',
+                            items: [
+                                'Ball goes almost straight up',
+                                'Very little forward distance',
+                                'Usually leaves mark on top of driver',
+                                'Most common with driver off tee'
+                            ]
+                        },
+                        {
+                            heading: 'The Cause',
+                            items: [
+                                'Extremely steep angle of attack',
+                                'Club coming down too vertically',
+                                'Top edge of club hitting below ball\'s equator',
+                                'Often combined with tee too high'
+                            ]
+                        },
+                        {
+                            heading: 'Immediate Fixes',
+                            items: [
+                                'Tee height: Half the ball above club face',
+                                'Ball position: inside front heel',
+                                'Tilt shoulders - right shoulder lower than left',
+                                'Feel like you\'re hitting UP on the ball',
+                                'Stay behind the ball at impact'
+                            ]
+                        },
+                        {
+                            heading: 'Swing Corrections',
+                            items: [
+                                'Shallow out your swing path',
+                                'Sweep the ball off the tee, don\'t chop at it',
+                                'Start downswing with lower body rotation',
+                                'Let club approach ball from inside',
+                                'Think "level" or "ascending" blow'
+                            ]
+                        }
+                    ],
+                    highlight: 'Mental Key: With driver, you want to hit the ball on the UPSWING, not downswing. Set up to promote this!'
+                },
+                'no-distance': {
+                    title: 'Getting More Distance',
+                    sections: [
+                        {
+                            heading: 'Common Distance Killers',
+                            items: [
+                                'Not using your body - all arms',
+                                'Weak grip pressure',
+                                'Insufficient shoulder turn',
+                                'No weight shift',
+                                'Shortened backswing',
+                                'Deceleration through impact'
+                            ]
+                        },
+                        {
+                            heading: 'Power Sources',
+                            items: [
+                                'Full shoulder turn - back to target',
+                                'Hip rotation - create coil/torque',
+                                'Weight shift - back foot to front foot',
+                                'Wrist hinge - create lag',
+                                'Accelerate through ball - don\'t quit',
+                                'Complete your finish'
+                            ]
+                        },
+                        {
+                            heading: 'Setup for Power',
+                            items: [
+                                'Wider stance for driver',
+                                'Ball teed forward, opposite front heel',
+                                'Spine tilted away from target',
+                                'Shoulders slightly closed',
+                                'Grip pressure: 5 out of 10'
+                            ]
+                        },
+                        {
+                            heading: 'Quick Distance Gainers',
+                            items: [
+                                'Turn shoulders 90 degrees (back faces target)',
+                                'Feel your weight load into back foot on backswing',
+                                'Start downswing with hips, not hands',
+                                'Release the club freely through impact',
+                                'Hold finish - proves you accelerated'
+                            ]
+                        }
+                    ],
+                    highlight: 'Big Secret: 80% of distance comes from clubhead speed, which comes from proper sequencing, not brute strength!'
+                },
+                'inconsistent-contact': {
+                    title: 'Improving Contact Consistency',
+                    sections: [
+                        {
+                            heading: 'The Problem',
+                            items: [
+                                'Sometimes pure, sometimes terrible',
+                                'Can\'t predict where on face you\'ll hit it',
+                                'Distance varies wildly with same club',
+                                'Frustrating and score-killing'
+                            ]
+                        },
+                        {
+                            heading: 'Main Culprits',
+                            items: [
+                                'Inconsistent tempo/rhythm',
+                                'Poor balance throughout swing',
+                                'Too much head movement',
+                                'Varying ball position',
+                                'Grip changes between swings'
+                            ]
+                        },
+                        {
+                            heading: 'Building Consistency',
+                            items: [
+                                'Same pre-shot routine EVERY TIME',
+                                'Same ball position for each club',
+                                'Check grip before every swing',
+                                'Focus on smooth tempo - not distance',
+                                'Three-quarter swings are easier to control',
+                                'Quiet lower body on shorter shots'
+                            ]
+                        },
+                        {
+                            heading: 'Practice Keys',
+                            items: [
+                                'Hit more half-swings than full swings',
+                                'Focus on centered contact, not distance',
+                                'Work on balance - hold finish for 3 seconds',
+                                'Use alignment sticks for consistency',
+                                'Video your swing to spot changes'
+                            ]
+                        }
+                    ],
+                    highlight: 'Foundation Fix: Great golfers have repeatable moves. Focus on consistency over distance and you\'ll get both!'
+                },
+                'shanks': {
+                    title: 'Eliminating Shanks',
+                    sections: [
+                        {
+                            heading: 'What\'s a Shank',
+                            items: [
+                                'Ball shoots violently right (for righties) at 45° angle',
+                                'Contact made on hosel (neck) of club',
+                                'Most embarrassing shot in golf',
+                                'Can be contagious mentally'
+                            ]
+                        },
+                        {
+                            heading: 'Why It Happens',
+                            items: [
+                                'Standing too close to ball',
+                                'Weight shifting toward toes during swing',
+                                'Hands pushing away from body',
+                                'Over-the-top swing path',
+                                'Early extension (hips moving toward ball)'
+                            ]
+                        },
+                        {
+                            heading: 'The Fixes',
+                            items: [
+                                'Stand slightly farther from ball',
+                                'Keep weight in heels, not toes',
+                                'Feel like hands stay close to body',
+                                'Make practice swings missing ball to inside',
+                                'Focus on keeping butt back through impact'
+                            ]
+                        },
+                        {
+                            heading: 'Mental Reset',
+                            items: [
+                                'Don\'t panic - it\'s a mechanical issue',
+                                'Take a few swings with eyes closed',
+                                'Switch to a different club to break pattern',
+                                'If it continues, go to range - don\'t fight it on course',
+                                'Remember: Every good player has shanked before'
+                            ]
+                        }
+                    ],
+                    highlight: 'Emergency Fix: Place a head cover or box just outside the ball. Make swings without hitting it - forces proper path!'
+                },
+                'pull-shots': {
+                    title: 'Fixing Pull Shots (Left)',
+                    sections: [
+                        {
+                            heading: 'What\'s a Pull',
+                            items: [
+                                'Ball starts left and stays left (for righties)',
+                                'Goes where you\'re aimed, but you\'re aimed left',
+                                'Good contact, wrong direction',
+                                'Clubface square to path, both aimed left'
+                            ]
+                        },
+                        {
+                            heading: 'Main Causes',
+                            items: [
+                                'Shoulders aligned left of target',
+                                'Ball too far forward in stance',
+                                'Over-the-top swing path',
+                                'Rotating shoulders too early',
+                                'Weak grip causing compensation'
+                            ]
+                        },
+                        {
+                            heading: 'Alignment Fixes',
+                            items: [
+                                'Check feet, hips, AND shoulders - square all of them',
+                                'Use alignment sticks in practice',
+                                'Pick intermediate target 3 feet ahead',
+                                'Shoulders tend to open - pay special attention',
+                                'Set clubface first, then align body to it'
+                            ]
+                        },
+                        {
+                            heading: 'Swing Fixes',
+                            items: [
+                                'Move ball back toward center',
+                                'Feel like you\'re swinging more to the right',
+                                'Start downswing with lower body, not shoulders',
+                                'Keep shoulders passive early in downswing',
+                                'Delay rotation until after impact'
+                            ]
+                        }
+                    ],
+                    highlight: 'Quick Check: Pulls often come from closed shoulders. Have someone check your alignment before each round!'
+                },
+                'push-shots': {
+                    title: 'Fixing Push Shots (Right)',
+                    sections: [
+                        {
+                            heading: 'What\'s a Push',
+                            items: [
+                                'Ball starts right and stays right (for righties)',
+                                'Solid contact but wrong direction',
+                                'Clubface square to path, both aimed right',
+                                'Different from a slice (which curves)'
+                            ]
+                        },
+                        {
+                            heading: 'Common Causes',
+                            items: [
+                                'Shoulders aligned right of target',
+                                'Ball too far back in stance',
+                                'Too much in-to-out swing path',
+                                'Not rotating enough through impact',
+                                'Blocking with lower body'
+                            ]
+                        },
+                        {
+                            heading: 'Alignment Solutions',
+                            items: [
+                                'Check that shoulders aren\'t closed (aimed right)',
+                                'Feet, hips, shoulders all parallel left',
+                                'Don\'t let hips/shoulders lag behind',
+                                'Pick a target and commit to it',
+                                'Use intermediate target for alignment'
+                            ]
+                        },
+                        {
+                            heading: 'Swing Adjustments',
+                            items: [
+                                'Ball position more forward',
+                                'Feel like you\'re swinging more left',
+                                'Rotate fully through impact',
+                                'Let hips clear through the shot',
+                                'Finish with chest facing target'
+                            ]
+                        }
+                    ],
+                    highlight: 'Common Pattern: Pushes often pair with hooks. If you hook it, you subconsciously aim right to compensate!'
+                },
+                'poor-putting': {
+                    title: 'Improving Your Putting',
+                    sections: [
+                        {
+                            heading: 'Setup Fundamentals',
+                            items: [
+                                'Eyes directly over the ball',
+                                'Shoulders parallel to target line',
+                                'Arms hanging naturally, forming "Y" shape',
+                                'Ball position: slightly forward of center',
+                                'Weight evenly distributed or slightly forward'
+                            ]
+                        },
+                        {
+                            heading: 'Stroke Mechanics',
+                            items: [
+                                'Rock shoulders, not wrists',
+                                'Keep triangle intact (arms and shoulders)',
+                                'Putter face stays square to arc',
+                                'Accelerate through, don\'t decelerate',
+                                'Follow through same length as backswing'
+                            ]
+                        },
+                        {
+                            heading: 'Speed Control',
+                            items: [
+                                'Length of stroke controls distance, not force',
+                                'Same tempo for all putts',
+                                'Practice lag putting (focus on distance)',
+                                'Try to two-putt, not one-putt everything',
+                                'Uphill: firm, Downhill: soft'
+                            ]
+                        },
+                        {
+                            heading: 'Reading Greens',
+                            items: [
+                                'Look at putt from behind ball',
+                                'Check from low side of break',
+                                'Look at overall slope while walking up',
+                                'Consider grain (which way grass grows)',
+                                'Trust your first read'
+                            ]
+                        }
+                    ],
+                    highlight: 'Practice Priority: Distance control matters more than line. Get speed right and you\'ll make more putts!'
+                },
+                'chipping-yips': {
+                    title: 'Fixing Chipping Problems',
+                    sections: [
+                        {
+                            heading: 'Common Chipping Mistakes',
+                            items: [
+                                'Trying to scoop or lift the ball',
+                                'Wrists breaking down at impact',
+                                'Decelerating through impact',
+                                'Weight on back foot',
+                                'Using wrong club'
+                            ]
+                        },
+                        {
+                            heading: 'Proper Setup',
+                            items: [
+                                'Narrow stance, feet close together',
+                                'Weight 70% on front foot',
+                                'Ball back of center',
+                                'Hands ahead of ball',
+                                'Choke down on club for control'
+                            ]
+                        },
+                        {
+                            heading: 'The Technique',
+                            items: [
+                                'Use putting stroke motion - shoulders rock',
+                                'Keep wrists firm - no breaking/hinging',
+                                'Brush the grass, don\'t dig',
+                                'Accelerate through impact',
+                                'Finish with hands ahead of clubhead',
+                                'Let loft do the work'
+                            ]
+                        },
+                        {
+                            heading: 'Club Selection',
+                            items: [
+                                'More green to work with = less loft (8-iron)',
+                                'Less green to work with = more loft (sand wedge)',
+                                'General rule: chip with least loft possible',
+                                'Lower running shots are more consistent',
+                                'Think "bump and run" when possible'
+                            ]
+                        }
+                    ],
+                    highlight: 'Magic Formula: Chip like you putt! Same motion, just with a lofted club. Weight forward, wrists firm, accelerate!'
+                }
+            };
+
+            const tip = tips[tipId];
+            let html = `<h2>${tip.title}</h2>`;
+            
+            tip.sections.forEach(section => {
+                html += `
+                    <div class="tip-section">
+                        <h3>${section.heading}</h3>
+                        <ul>
+                            ${section.items.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            });
+
+            if (tip.highlight) {
+                html += `
+                    <div class="highlight">
+                        <strong>💡 ${tip.highlight}</strong>
+                    </div>
+                `;
+            }
+
+            document.getElementById('tip-content').innerHTML = html;
+            showScreen('tip-detail');
+        }
+    </script>
+</body>
+</html>
